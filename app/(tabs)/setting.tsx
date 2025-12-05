@@ -6,6 +6,7 @@ import { useState } from 'react';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
 import { Href } from 'expo-router'
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const ROUTES = {
   CHANGEPASSWORD: "/src/screens/changePassword",
@@ -32,7 +33,7 @@ type NavigationItem = {
     id: string;
     icon: React.ReactNode;
     title: string;
-    route: Href;
+    route?: Href;
 };
 
 const Setting = () => {
@@ -119,13 +120,17 @@ const Setting = () => {
             id: "logout",
             icon: <MaterialIcons name="logout" size={24} color="red" />,
             title: "Logout",
-            route: "/src/screens/logout" as Href
         }
     ];
 
     const toggleSwitch = (key: keyof CommunicationState) => {
         setSettingsState((prev) => ({ ...prev, [key]: !prev[key] }));
     };
+
+    const logoutFn = ()=> {
+        AsyncStorage.clear();
+        router.replace('/src/screens/LoginScreen');
+    }
 
     return (
         <>
@@ -239,7 +244,7 @@ const Setting = () => {
                             <TouchableOpacity
                                 key={item.id}
                                 className="flex flex-row items-center justify-between border border-red-200 py-3 px-3 rounded-xl bg-white"
-                                onPress={() =>  router.push(item.route)}>
+                                onPress={logoutFn}>
                                 <View className="flex flex-row items-center gap-3">
                                     {item.icon}
                                     <Text className="text-xl font-light text-red-600">{item.title}</Text>
