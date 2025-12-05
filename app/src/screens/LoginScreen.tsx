@@ -355,7 +355,7 @@ const UnifiedLogin = () => {
   return (
     <KeyboardAvoidingView
       className='bg-blue-900'
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <Stack.Screen options={{ headerShown: false }} />
       <ScrollView
@@ -434,6 +434,13 @@ const UnifiedLogin = () => {
                 {isLoading ? 'Signing In...' : 'Sign In'}
               </Text>
             </TouchableOpacity>
+
+            <View className='flex-row justify-center mt-6'>
+              <Text className='text-gray-600'>Don't have an account? </Text>
+              <TouchableOpacity onPress={() => router.push('/src/screens/RegisterScreen')}>
+                <Text className='text-blue-600 font-semibold'>Sign Up</Text>
+              </TouchableOpacity>
+            </View>
 
           </View>
         </View>
